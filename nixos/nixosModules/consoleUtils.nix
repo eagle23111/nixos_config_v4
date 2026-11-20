@@ -36,6 +36,8 @@
       comma
 
       git
+
+      devenv
     ];
     i18n = {
       defaultLocale = "ru_RU.UTF-8";

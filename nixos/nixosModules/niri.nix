@@ -9,13 +9,16 @@
     environment.systemPackages = with pkgs; [
       playerctl
       xwayland-satellite
+      brightnessctl
       # ddcutil
 
       libreoffice
       hunspell
       hunspellDicts.ru_RU
       qt6Packages.fcitx5-configtool
+
     ];
+    
 
     fonts.packages = with pkgs; [
       corefonts
@@ -273,7 +276,7 @@
     programs.kitty = {
       enable = true;
       extraConfig = ''
-        background_opacity 0.45
+        background_opacity 0.75
       '';
     };
   };

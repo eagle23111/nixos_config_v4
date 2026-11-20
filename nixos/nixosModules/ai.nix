@@ -8,7 +8,7 @@
       inputs.pi.nixosModules.default
     ];
     programs.pi.coding-agent = {
-      enable = true;
+      enable = false;
       # rules = ''Be concise.'';
       # skills = [ ./skills/my-skill ];
       # extensions = [ ./extensions/my-extension.ts ];
