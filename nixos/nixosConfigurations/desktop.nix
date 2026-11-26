@@ -27,7 +27,7 @@
         self.nixosModules.stylix
 
         # self.nixosModules.gnome
-        self.nixosModules.niri
+        self.nixosModules.cosmic
 
         self.nixosModules.desktopModule
         self.nixosModules.desktopHardware

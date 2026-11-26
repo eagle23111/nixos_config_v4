@@ -20,6 +20,11 @@
 
       obs-studio
       anki-bin
+
+      evolution
+      libreoffice
+
+      vulnix
     ];
     /*
       programs.anki = {

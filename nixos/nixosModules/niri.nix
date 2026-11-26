@@ -16,9 +16,7 @@
       hunspell
       hunspellDicts.ru_RU
       qt6Packages.fcitx5-configtool
-
     ];
-    
 
     fonts.packages = with pkgs; [
       corefonts

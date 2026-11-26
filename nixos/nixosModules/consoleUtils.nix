@@ -38,6 +38,7 @@
       git
 
       devenv
+      tmux
     ];
     i18n = {
       defaultLocale = "ru_RU.UTF-8";
