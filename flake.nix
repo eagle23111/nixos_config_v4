@@ -1,15 +1,12 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     #nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    home-manager.url = "github:nix-community/home-manager";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     hardware.url = "github:NixOS/nixos-hardware/master";
-
-    #zen-browser.url = "github:youwen5/zen-browser-flake";
-    #zen-browser.inputs.nixpkgs.follows = "nixpkgs";
 
     nvchad4nix.url = "github:nix-community/nix4nvchad";
     nvchad4nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -43,9 +40,6 @@
         home-manager.follows = "home-manager";
       };
     };
-
-    llm-agents.url = "github:numtide/llm-agents.nix";
-    pi.url = "github:lukasl-dev/pi.nix";
 
     comfyui-nix = {
       url = "github:utensils/comfyui-nix";

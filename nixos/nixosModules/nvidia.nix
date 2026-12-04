@@ -4,19 +4,7 @@
     inputs,
     config,
     ...
-  }: let
-    # Build a patched patchelf locally (no global overlay).
-    # This uses substituteInPlace to avoid dealing with a fetchpatch hash.
-    patchelf-fixed = pkgs.patchelf.overrideAttrs (oldAttrs: {
-      postPatch =
-        (oldAttrs.postPatch or "")
-        + ''
-          substituteInPlace src/patchelf.cc \
-            --replace-fail 'else if (d_tag == DT_VERNEED)' \
-                           'else if (d_tag == DT_VERDEF) dyn->d_un.d_ptr = findSectionHeader(".gnu.version_d").sh_addr; else if (d_tag == DT_VERNEED)'
-        '';
-    });
-  in {
+  }: {
     hardware.graphics = {
       enable = true;
       enable32Bit = true;

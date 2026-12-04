@@ -969,13 +969,13 @@
     # cosmic-manager: recreates every key exported in /mnt/cosmic/ (122 keys).
     # See MAPPING.md for the complete key-by-key mapping.
     # ---------------------------------------------------------------------------
-    #wayland.desktopManager.cosmic.enable = true;
+    wayland.desktopManager.cosmic.enable = true;
 
     # --- com.system76.CosmicAppList v1 ---------------------------------------
     imports = [
       inputs.cosmic-manager.homeManagerModules.default
     ];
-    /*
+    
       wayland.desktopManager.cosmic.applets.app-list.settings = {
       enable_drag_source = true;
       favorites = [
@@ -989,7 +989,7 @@
       ];
       filter_top_levels = opt null;
     };
-    */
+    
 
     # --- com.system76.CosmicAppletTime v1 ------------------------------------
     /*
@@ -1076,14 +1076,14 @@
     # value `OnOverlap` (its autohide option is optional-of-struct), so all
     # three panel schemas are written verbatim via the generic `configFile`
     # option. The list schema's `entries` order matches the export.
-    /*
+    
       wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel" = {
       version = 1;
       entries.entries = ["Panel" "Dock"];
     };
-    */
+    
 
-    /*
+    
       wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Panel" = {
       version = 1;
       entries =
@@ -1117,9 +1117,9 @@
           size = en "XS";
         };
     };
-    */
+    
 
-    /*
+    
       wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Dock" = {
       version = 1;
       entries =
@@ -1140,7 +1140,7 @@
           size = en "L";
         };
     };
-    */
+    
 
     # --- com.system76.CosmicSettings.Shortcuts v1 ----------------------------
     # Key strings use the modifier order from the export so the generated
