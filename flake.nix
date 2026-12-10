@@ -45,6 +45,14 @@
       url = "github:utensils/comfyui-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    strata = {
+      url = "path:./flakes/strata";
+    };
+
+    basalt = {
+      url = "path:./flakes/basalt";
+    };
   };
   outputs = inputs:
     inputs.flake-parts.lib.mkFlake {inherit inputs;}

@@ -3,7 +3,7 @@
   self,
   ...
 }: {
-  flake.nixosModules.ai = {pkgs, ...}: {
+  flake.nixosModules.ai = {pkgs, lib, ...}: {
     imports = [
     ];
 
@@ -46,6 +46,11 @@
         lmstudio
         unsloth-desktop
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-optimized
+      ]
+      ++ lib.optionals (pkgs.stdenv.hostPlatform.system == "x86_64-linux") [
+        inputs.strata.packages.x86_64-linux.default
+        inputs.basalt.packages.x86_64-linux.default
+        inputs.basalt.packages.x86_64-linux.basalt-convert
       ];
   };
 }

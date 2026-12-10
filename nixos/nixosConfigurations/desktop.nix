@@ -61,6 +61,7 @@
       users.mortal = {
         isNormalUser = true;
         extraGroups = ["wheel" "docker" "gamemode" "libvirtd" "kvm" "wireshark" "video" "i2c"];
+        linger = true;
       };
       defaultUserShell = pkgs.zsh;
     };

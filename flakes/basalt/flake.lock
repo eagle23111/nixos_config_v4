@@ -1,0 +1,45 @@
+{
+  "nodes": {
+    "basalt-ada-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796729695,
+        "narHash": "sha256-zDUS447dk7H+6t1kXFehh7ggOe0/41PilMF+ucpqKLQ=",
+        "owner": "KurrynDev13",
+        "repo": "Basalt-Ada",
+        "rev": "5d9d9c33a634688f8750a72031c54701b5c01877",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KurrynDev13",
+        "repo": "Basalt-Ada",
+        "rev": "5d9d9c33a634688f8750a72031c54701b5c01877",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "basalt-ada-src": "basalt-ada-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

@@ -20,11 +20,11 @@
     networking = {
       firewall = {
         enable = true;
-        extraCommands = ''
+        extraInputRules = ''
           # Allow ALL traffic from local network
-          iptables -I INPUT 1 -s 192.168.0.0/16 -j ACCEPT
-          ip6tables -I INPUT 1 -s fd00::/8 -j ACCEPT
-          ip6tables -I INPUT 1 -s fe80::/10 -j ACCEPT
+          ip saddr 192.168.0.0/16 accept
+          ip6 saddr fd00::/8 accept
+          ip6 saddr fe80::/10 accept
         '';
       };
     };
