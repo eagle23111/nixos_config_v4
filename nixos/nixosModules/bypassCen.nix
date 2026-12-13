@@ -316,7 +316,7 @@
         version = "2.0.0";
         hash = "sha256-DBiGKOIH7zFetN12WB/MGiF6ipG8+EdliKkWzDBC83w=";
         batFileName = "general (ALT12).bat";
-        youtubeWS = "disabled";
+        youtubeWS = "ws-disorder2";
 
         extraListGeneral = ["flathub.org" "nix-community.cachix.org" "cache.nixos-cuda.org" "nixos-apple-silicon.cachix.org" "context7.com"];
       };

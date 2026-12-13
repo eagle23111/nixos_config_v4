@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    strataSrc = { url = "github:Niko1221/Strata/3f72fa282604d2405e00a73c928c5076bc0c0df0"; flake = false; };
+    strataSrc = { url = "github:Niko1221/Strata/7db50583baa0cb355bcb156cd51651260c771546"; flake = false; };
   };
 
   outputs = { self, nixpkgs, strataSrc }:

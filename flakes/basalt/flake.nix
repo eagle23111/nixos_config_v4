@@ -3,7 +3,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     basalt-ada-src = {
-      url = "github:KurrynDev13/Basalt-Ada/5d9d9c33a634688f8750a72031c54701b5c01877";
+      url = "github:KurrynDev13/Basalt-Ada/929c91f58df6341e3c4a720e09b0409d2b7c4286";
       flake = false;
     };
   };
