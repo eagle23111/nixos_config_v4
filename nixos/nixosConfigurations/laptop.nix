@@ -24,7 +24,7 @@
         self.nixosModules.consoleUtils
 
         self.nixosModules.stylix
-        self.nixosModules.niri
+        self.nixosModules.cosmic
 
         self.nixosModules.laptopModule
         self.nixosModules.laptopHardware
