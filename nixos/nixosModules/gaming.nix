@@ -14,7 +14,6 @@
         capSysNice = true;
       };
     };
-    # hardware.xone.enable = false;
 
     hardware.graphics.enable32Bit = true;
     environment.systemPackages = with pkgs; [
@@ -36,8 +35,6 @@
       kitty
 
       protontricks
-      #samba
-      #krb5
     ];
   };
 }

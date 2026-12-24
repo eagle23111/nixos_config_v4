@@ -3,7 +3,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     basalt-ada-src = {
-      url = "github:KurrynDev13/Basalt-Ada/929c91f58df6341e3c4a720e09b0409d2b7c4286";
+      #url = "github:KurrynDev13/Basalt-Ada/929c91f58df6341e3c4a720e09b0409d2b7c4286";
+      url = "github:KurrynDev13/Basalt-Ada";
       flake = false;
     };
   };
@@ -101,7 +102,7 @@
             inherit (basalt)
               basalt
               basalt-bench
-              basalt-probe
+              basalt-device
               basalt-vision
               ;
             basalt-unwrapped = unwrapped;

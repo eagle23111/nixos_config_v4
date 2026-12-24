@@ -44,6 +44,6 @@ in
 {
   basalt = mkEnv "basalt";
   basalt-bench = mkEnv "basalt-bench";
-  basalt-probe = mkEnv "basalt-probe";
+  basalt-device = mkEnv "basalt-device";
   basalt-vision = mkEnv "basalt-vision";
 }
