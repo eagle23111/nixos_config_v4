@@ -10,12 +10,13 @@
     };
 
     imports = [
-      inputs.nixvim.homeModules.default
-      inputs.zen-browser-flake.homeModules.default
+      #inputs.nixvim.homeModules.default
+      #inputs.zen-browser-flake.homeModules.default
 
       self.homeModules.zsh
       #self.homeModules.gnome
       self.homeModules.mortalLaptopModule
+      self.homeModules.librewolf
       #self.homeModules.chromium
 
       self.homeModules.essentials

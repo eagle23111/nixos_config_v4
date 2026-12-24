@@ -54,7 +54,7 @@
       inputs.self.homeModules.zsh
       inputs.self.homeModules.librewolf
 
-      inputs.cosmic-manager.homeManagerModules.cosmic-manager
+      inputs.self.homeModules."cosmic@config"
     ];
 
     xdg.enable = true;
@@ -973,7 +973,8 @@
 
     # --- com.system76.CosmicAppList v1 ---------------------------------------
     imports = [
-      inputs.cosmic-manager.homeManagerModules.default
+      #inputs.cosmic-manager.homeManagerModules.default
+      inputs.cosmic-manager.homeManagerModules.cosmic-manager
     ];
     
       wayland.desktopManager.cosmic.applets.app-list.settings = {
@@ -1020,7 +1021,7 @@
         start_on_login = false;
         show_overlay = false;
         increment = 50;
-        #view_moves = en "Continuously";
+        view_moves = en "Continuously";
         enable_mouse_zoom_shortcuts = true;
       };
       appearance_settings = {
@@ -1473,10 +1474,10 @@
 
     home.packages = [
       # Icon theme
-      pkgs.numix-circle-icon-theme
+      pkgs.numix-icon-theme-circle
 
       # Nerd Fonts (overridden to only build/install Terminus to save space)
-      (pkgs.nerdfonts.override {fonts = ["Terminus"];})
+      pkgs.nerd-fonts.terminess-ttf
     ];
   };
 }
