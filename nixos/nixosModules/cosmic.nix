@@ -134,8 +134,7 @@
       };
     };
 
-    
-      xdg.mimeApps = {
+    xdg.mimeApps = {
       enable = true;
       defaultApplications = {
         # "inode/directory" = ["org.kde.dolphin.desktop"];
@@ -143,7 +142,8 @@
         "application/pdf" = ["org.gnome.Evince.desktop"];
         "x-scheme-handler/mailto" = ["org.gnome.Evolution.desktop"];
         #"text/calendar" = ["gnome-calendar.desktop"];
-        /*"image/*" = ["org.kde.gwenview.desktop"];
+        /*
+          "image/*" = ["org.kde.gwenview.desktop"];
         "image/avif" = ["org.kde.gwenview.desktop"];
         "image/bmp" = ["org.kde.gwenview.desktop"];
         "image/gif" = ["org.kde.gwenview.desktop"];
@@ -166,7 +166,8 @@
         "image/x-wmf" = ["org.kde.gwenview.desktop"];
         "image/vnd.microsoft.icon" = ["org.kde.gwenview.desktop"];
         "image/vnd.adobe.photoshop" = ["org.kde.gwenview.desktop"];
-        "image/vnd.wap.wbmp" = ["org.kde.gwenview.desktop"];*/
+        "image/vnd.wap.wbmp" = ["org.kde.gwenview.desktop"];
+        */
 
         "video/mp4" = ["mpv.desktop"];
         "video/mpeg" = ["mpv.desktop"];
@@ -201,7 +202,6 @@
         "x-scheme-handler/https" = ["librewolf.desktop"];
       };
     };
-    
 
     home.packages = with pkgs; [
       gnome-text-editor
@@ -628,6 +628,20 @@
         border = "#FFA37DFF";
         disabled_border = "#FFA37D80";
       };
+            list_button = {
+        base = "#00000000";
+        hover = "#00000000";
+        pressed = "#16161680";
+        selected = "#00000000";
+        selected_text = "#63D0DFFF";
+        focus = "#63D0DFFF";
+        divider = "#FFFFFF33";
+        on = "#FFFFFFFF";
+        disabled = "#00000000";
+        on_disabled = "#FFFFFFA6";
+        border = "#BEBEBEFF";
+        disabled_border = "#BEBEBE80";
+      };
     };
 
     lightTheme = {
@@ -976,8 +990,8 @@
       #inputs.cosmic-manager.homeManagerModules.default
       inputs.cosmic-manager.homeManagerModules.cosmic-manager
     ];
-    
-      wayland.desktopManager.cosmic.applets.app-list.settings = {
+
+    wayland.desktopManager.cosmic.applets.app-list.settings = {
       enable_drag_source = true;
       favorites = [
         "librewolf"
@@ -990,7 +1004,6 @@
       ];
       filter_top_levels = opt null;
     };
-    
 
     # --- com.system76.CosmicAppletTime v1 ------------------------------------
     /*
@@ -1077,15 +1090,13 @@
     # value `OnOverlap` (its autohide option is optional-of-struct), so all
     # three panel schemas are written verbatim via the generic `configFile`
     # option. The list schema's `entries` order matches the export.
-    
-      wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel" = {
+
+    wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel" = {
       version = 1;
       entries.entries = ["Panel" "Dock"];
     };
-    
 
-    
-      wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Panel" = {
+    wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Panel" = {
       version = 1;
       entries =
         panelCommon
@@ -1118,10 +1129,8 @@
           size = en "XS";
         };
     };
-    
 
-    
-      wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Dock" = {
+    wayland.desktopManager.cosmic.configFile."com.system76.CosmicPanel.Dock" = {
       version = 1;
       entries =
         panelCommon
@@ -1141,7 +1150,6 @@
           size = en "L";
         };
     };
-    
 
     # --- com.system76.CosmicSettings.Shortcuts v1 ----------------------------
     # Key strings use the modifier order from the export so the generated
@@ -1441,8 +1449,8 @@
     # --- com.system76.CosmicTheme.{Dark,Light} v2 ----------------------------
     # Built themes: declared verbatim via the generic file option (see note
     # above the definitions).
-    
-      wayland.desktopManager.cosmic.configFile."com.system76.CosmicTheme.Dark" = {
+
+    wayland.desktopManager.cosmic.configFile."com.system76.CosmicTheme.Dark" = {
       version = 2;
       entries = darkTheme;
     };
@@ -1451,7 +1459,6 @@
       version = 2;
       entries = lightTheme;
     };
-    
 
     # --- com.system76.CosmicTk v1 --------------------------------------------
     wayland.desktopManager.cosmic.appearance.toolkit = {

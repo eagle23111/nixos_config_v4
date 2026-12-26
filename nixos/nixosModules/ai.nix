@@ -41,11 +41,10 @@
       # environment = { };
     };
 
-    environment.systemPackages =
-      with pkgs; [
-        lmstudio
-        unsloth-desktop
-        inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-optimized
-      ];
+    environment.systemPackages = with pkgs; [
+      lmstudio
+      unsloth-desktop
+      inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-optimized
+    ];
   };
 }

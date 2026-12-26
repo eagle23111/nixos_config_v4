@@ -38,7 +38,6 @@
     ...
   }: {
     boot.kernelPackages = pkgs.linuxPackages_latest;
-    boot.initrd.systemd.enable = true;
     services.logind.settings.Login = {
       HandleLidSwitch = "suspend";
       HandleLidSwitchExternalPower = "suspend";
