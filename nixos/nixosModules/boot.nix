@@ -17,10 +17,12 @@
         timeout = 0;
       };
 
-      /*initrd = {
+      /*
+        initrd = {
         systemd.enable = true;
         #verbose = false;
-      };*/
+      };
+      */
 
       plymouth.enable = true;
 
