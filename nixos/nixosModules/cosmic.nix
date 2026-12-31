@@ -76,6 +76,12 @@
       name = "Numix-Cursor";
       size = 24;
     };
+    stylix.icons = {
+      enable = true;
+      package = pkgs.numix-icon-theme-circle;
+      dark = "Numix-Circle";
+      light = "Numix-Circle-Light";
+    };
 
     stylix.fonts = {
       serif = {
@@ -628,7 +634,7 @@
         border = "#FFA37DFF";
         disabled_border = "#FFA37D80";
       };
-            list_button = {
+      list_button = {
         base = "#00000000";
         hover = "#00000000";
         pressed = "#16161680";
@@ -1463,7 +1469,7 @@
     # --- com.system76.CosmicTk v1 --------------------------------------------
     wayland.desktopManager.cosmic.appearance.toolkit = {
       header_size = en "Compact";
-      icon_theme = "Numix-Circle";
+      # icon_theme = "Numix-Circle";
       interface_density = en "Compact";
       interface_font = {
         family = "Terminess Nerd Font Propo";

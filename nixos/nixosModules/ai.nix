@@ -3,7 +3,11 @@
   self,
   ...
 }: {
-  flake.nixosModules.ai = {pkgs, lib, ...}: {
+  flake.nixosModules.ai = {
+    pkgs,
+    lib,
+    ...
+  }: {
     imports = [
     ];
 
@@ -41,8 +45,8 @@
       # environment = { };
     };
 
-    environment.systemPackages =
-      with pkgs; [
+    environment.systemPackages = with pkgs;
+      [
         lmstudio
         unsloth-desktop
         inputs.self.packages.${pkgs.stdenv.hostPlatform.system}.llama-cpp-optimized

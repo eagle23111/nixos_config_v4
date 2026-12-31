@@ -59,30 +59,52 @@
       lib.lists.filter
       (l: builtins.isString l && l != "" && !(lib.strings.hasPrefix "#" l) && !(lib.strings.hasPrefix "::" l))
       (builtins.split "\n" batFileRawClean);
-    dropUntil = pred: list:
-      let
-        matches = lib.lists.filter (e: pred e.x) (lib.lists.imap0 (i: x: {inherit i x;}) list);
-      in
-        if matches == [] then [] else lib.lists.drop (builtins.head matches).i list;
+    dropUntil = pred: list: let
+      matches = lib.lists.filter (e: pred e.x) (lib.lists.imap0 (i: x: {inherit i x;}) list);
+    in
+      if matches == []
+      then []
+      else lib.lists.drop (builtins.head matches).i list;
     batFileFromStart = dropUntil (l: lib.strings.hasPrefix "start " l) batFileLines;
-    quoteTokenize = str:
-      let
-        n = builtins.stringLength str;
-        flush = state:
-          let s = builtins.concatStringsSep "" state.cur;
-          in if state.cur == [] then state.tokens else state.tokens ++ [s];
-        step = i: state:
-          if i >= n
-          then flush state
-          else
-            let c = builtins.substring i 1 str; in
-            if c == "\""
-            then step (i + 1) {inherit (state) tokens cur; inQuote = !state.inQuote;}
-            else if c == " " && !state.inQuote
-            then step (i + 1) {tokens = flush state; cur = []; inQuote = false;}
-            else step (i + 1) {inherit (state) tokens; cur = state.cur ++ [c]; inQuote = state.inQuote;};
+    quoteTokenize = str: let
+      n = builtins.stringLength str;
+      flush = state: let
+        s = builtins.concatStringsSep "" state.cur;
       in
-      step 0 {tokens = []; cur = []; inQuote = false;};
+        if state.cur == []
+        then state.tokens
+        else state.tokens ++ [s];
+      step = i: state:
+        if i >= n
+        then flush state
+        else let
+          c = builtins.substring i 1 str;
+        in
+          if c == "\""
+          then
+            step (i + 1) {
+              inherit (state) tokens cur;
+              inQuote = !state.inQuote;
+            }
+          else if c == " " && !state.inQuote
+          then
+            step (i + 1) {
+              tokens = flush state;
+              cur = [];
+              inQuote = false;
+            }
+          else
+            step (i + 1) {
+              inherit (state) tokens;
+              cur = state.cur ++ [c];
+              inQuote = state.inQuote;
+            };
+    in
+      step 0 {
+        tokens = [];
+        cur = [];
+        inQuote = false;
+      };
     joinedNoCaret = lib.strings.replaceStrings ["^"] [""] (lib.strings.concatStringsSep " " batFileFromStart);
     tokensClean = quoteTokenize joinedNoCaret;
 
@@ -102,13 +124,16 @@
     wsMode = zdY.youtubeWS;
     wsActive = wsMode != "disabled";
     wsLight = wsMode == "ws-light";
-    wsActions = {
-      disabled = "";
-      ws-fake = "--lua-desync=fake:blob=gz:tcp_seq=-10000:tcp_ack=-66000:ip_id=zero:repeats=5 --lua-desync=multidisorder:pos=1,midsld:ip_id=zero";
-      ws-disorder = "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero";
-      ws-disorder2 = "--lua-desync=multidisorder:pos=1,sld+2,midsld+2,endhost-3:ip_id=zero";
-      ws-light = "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero";
-    }.${wsMode};
+    wsActions =
+      {
+        disabled = "";
+        ws-fake = "--lua-desync=fake:blob=gz:tcp_seq=-10000:tcp_ack=-66000:ip_id=zero:repeats=5 --lua-desync=multidisorder:pos=1,midsld:ip_id=zero";
+        ws-disorder = "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero";
+        ws-disorder2 = "--lua-desync=multidisorder:pos=1,sld+2,midsld+2,endhost-3:ip_id=zero";
+        ws-light = "--lua-desync=multidisorder:pos=1,midsld-1:ip_id=zero";
+      }.${
+        wsMode
+      };
     wsExtra =
       if wsMode == "ws-fake"
       then "--blob=gz:0x00000000"
@@ -133,7 +158,8 @@
       then "--name=GooglevideoWS --filter-tcp=443 --hostlist-domains=googlevideo.com --payload=tls_client_hello ${wsActions} --new"
       else "--name=GooglevideoWS --filter-tcp=443 --hostlist-domains=googlevideo.com --payload=all --in-range=-s1 --lua-desync=wssize_first_retry --lua-desync=wssize_compensate --in-range=x --lua-desync=wssize:wsize=1:scale=1 --payload=tls_client_hello ${wsActions} --new";
 
-    substituted = lib.strings.replaceStrings
+    substituted =
+      lib.strings.replaceStrings
       [
         "%BIN%"
         "%LISTS%"
@@ -171,33 +197,32 @@
         "${zd}/lua/zapret-antidpi.lua"
       ];
 
-    findSingleTok = prefix:
-      let
-        matches = lib.lists.filter (s: lib.strings.hasPrefix prefix s) tokensClean;
+    findSingleTok = prefix: let
+      matches = lib.lists.filter (s: lib.strings.hasPrefix prefix s) tokensClean;
+    in
+      if builtins.length matches == 1
+      then builtins.head matches
+      else throw "expected exactly one ${prefix} token, found ${toString (builtins.length matches)}";
+    parsePortList = value: let
+      parts = lib.strings.splitString "," value;
+      realParts =
+        lib.lists.filter
+        (p: p != "" && !(lib.strings.hasPrefix "%" p))
+        parts;
+      toInt = s: builtins.fromJSON s;
+      expand = p: let
+        m = builtins.match "([0-9]+)-([0-9]+)" p;
+        single = toInt p;
       in
-        if builtins.length matches == 1
-        then builtins.head matches
-        else throw "expected exactly one ${prefix} token, found ${toString (builtins.length matches)}";
-    parsePortList = value:
-      let
-        parts = lib.strings.splitString "," value;
-        realParts =
-          lib.lists.filter
-          (p: p != "" && !(lib.strings.hasPrefix "%" p))
-          parts;
-        toInt = s: builtins.fromJSON s;
-        expand = p:
-          let
-            m = builtins.match "([0-9]+)-([0-9]+)" p;
-            single = toInt p;
-          in
-            if m != null
-            then
-              let from = toInt (builtins.elemAt m 0); to = toInt (builtins.elemAt m 1); in
-              builtins.genList (i: from + i) (to - from + 1)
-            else [single];
-      in
-        lib.lists.flatten (map expand realParts);
+        if m != null
+        then let
+          from = toInt (builtins.elemAt m 0);
+          to = toInt (builtins.elemAt m 1);
+        in
+          builtins.genList (i: from + i) (to - from + 1)
+        else [single];
+    in
+      lib.lists.flatten (map expand realParts);
     tcpPorts = parsePortList (lib.strings.removePrefix "--wf-tcp-out=" (findSingleTok "--wf-tcp-out="));
     udpPorts = parsePortList (lib.strings.removePrefix "--wf-udp-out=" (findSingleTok "--wf-udp-out="));
   in {
@@ -293,11 +318,11 @@
               chain game-postrouting {
                 type filter hook postrouting priority 101; policy accept;
                 ${lib.optionalString gameFilterEnabled.tcp ''
-                  meta mark & $ZDY_DESYNC_MARK == 0 meta l4proto tcp tcp dport 1024-65535 ct original packets 1-16 queue num $ZDY_QNUM bypass
-                ''}
+              meta mark & $ZDY_DESYNC_MARK == 0 meta l4proto tcp tcp dport 1024-65535 ct original packets 1-16 queue num $ZDY_QNUM bypass
+            ''}
                 ${lib.optionalString gameFilterEnabled.udp ''
-                  meta mark & $ZDY_DESYNC_MARK == 0 meta l4proto udp udp dport 1024-65535 ct original packets 1-16 queue num $ZDY_QNUM bypass
-                ''}
+              meta mark & $ZDY_DESYNC_MARK == 0 meta l4proto udp udp dport 1024-65535 ct original packets 1-16 queue num $ZDY_QNUM bypass
+            ''}
               }
             }
           '';
