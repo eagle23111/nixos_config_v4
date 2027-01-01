@@ -70,7 +70,7 @@
       "xe.force_probe=7d55"
       "xe.enable_psr=0"
       "xe.enable_panel_replay=0"
-      "mem_sleep_default=deep"
+      "mem_sleep_default=freeze"
     ];
 
     services.power-profiles-daemon.enable = true;
