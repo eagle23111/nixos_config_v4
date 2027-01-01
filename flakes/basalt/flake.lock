@@ -3,11 +3,11 @@
     "basalt-ada-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798102187,
-        "narHash": "sha256-xpL/rxjleXPoCA29u4s/AXCQTfMoEC/wTt3AVRNQqBM=",
+        "lastModified": 1798542727,
+        "narHash": "sha256-5mDap3TzP9mlC7swSaMCexBYMgdAZDU7x6U7Ur63y3Y=",
         "owner": "KurrynDev13",
         "repo": "Basalt-Ada",
-        "rev": "d432326f471c7096f05cc8f2974f124593088c3c",
+        "rev": "3852eb824b3e24fabf96e9c2e0eb21850386f325",
         "type": "github"
       },
       "original": {
@@ -18,11 +18,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797992934,
-        "narHash": "sha256-87L3IbZXHiTMm++tTFFuX8MmiGxnsxYRj16TOZ4z6iw=",
+        "lastModified": 1798433153,
+        "narHash": "sha256-QrYslaqZivGIsnmrhSal4Jb/S4zR0DQvNH4F2uDWxG0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
+        "rev": "c0e0185d28c3e3e945c9a937dc59cc1f7ea5c684",
         "type": "github"
       },
       "original": {

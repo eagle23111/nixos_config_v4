@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -25,17 +25,16 @@
     "strataSrc": {
       "flake": false,
       "locked": {
-        "lastModified": 1796844419,
-        "narHash": "sha256-qugVodekR/wDZ45K8g40rOnGXtRHcMRDoANtlHweGDw=",
+        "lastModified": 1798219132,
+        "narHash": "sha256-pVgvqfF5INo0LFcosOcFzNHYH1freP95zX2vzYpogic=",
         "owner": "Niko1221",
         "repo": "Strata",
-        "rev": "7db50583baa0cb355bcb156cd51651260c771546",
+        "rev": "464a7bde8c67caf98a65a971fa8bc9856720941c",
         "type": "github"
       },
       "original": {
         "owner": "Niko1221",
         "repo": "Strata",
-        "rev": "7db50583baa0cb355bcb156cd51651260c771546",
         "type": "github"
       }
     }

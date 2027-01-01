@@ -9,14 +9,16 @@
     };
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    basalt-ada-src,
-    ...
-  }: let
-    models = ["qwen4exp"];
-    cudaArch = "89";
+  outputs =
+    {
+      self,
+      nixpkgs,
+      basalt-ada-src,
+      ...
+    }:
+    let
+      models = [ "qwen4exp" "mistral5" ];
+      cudaArch = "89";
 
     systems = ["x86_64-linux"];
     inherit (nixpkgs) lib;
